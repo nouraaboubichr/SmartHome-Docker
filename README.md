@@ -60,19 +60,10 @@ En mode de développement Angular (ng serve), l'URL d'origine http://localhost:8
 7. Appels REST en HTTP 200.
 8. docker compose logs backend (démarrage Spring Boot).
 
-## 6. Arrêt
+d'origine et les fichiers adaptés. Une exécution complète Docker reste nécessaire pour valider le démarrage sur la machine du TP.
+<img width="589" height="91" alt="image" src="https://github.com/user-attachments/assets/6a892dfc-41fb-4c43-8d52-86daafc62338" />
+<img width="552" height="135" alt="image" src="https://github.com/user-attachments/assets/adc1a3cb-9d4c-44fa-a881-c7de63b599e3" />
+<img width="501" height="156" alt="image" src="https://github.com/user-attachments/assets/e6ac835c-c084-4938-a6c4-2a743d8ed3b0" />
 
-    docker compose down
 
-Les données restent dans le volume mysql_data. Ne lancer `docker compose down -v` que si les données de ce TP peuvent être définitivement effacées.
 
-## Corrections par rapport à l'énoncé
-
-- Le JAR Maven est copié avec COPY --from=builder, au lieu d'exiger une compilation préalable sur l'hôte.
-- La vérification de santé se trouve dans le service MySQL et le backend attend service_healthy.
-- MySQL est fixé à la série 8.0 ; l'application se connecte au nom Docker mysql et utilise un compte dédié.
-- Les ports sont exposés sur loopback (127.0.0.1) pour le TP local.
-- Nginx sert Angular et transmet les appels REST ; PrimeFlex est chargé depuis la dépendance locale.
-- Angular 14 utilise un environnement historique Node 14/npm 6 pour rester compatible avec le lockfile v1. Ce stack ancien n'est pas recommandé en production.
-- La compilation Docker ignore les tests Maven existants qui exigent MySQL avant le lancement des conteneurs.
-- Le ZIP contient le code source d'origine et les fichiers adaptés. Une exécution complète Docker reste nécessaire pour valider le démarrage sur la machine du TP.
